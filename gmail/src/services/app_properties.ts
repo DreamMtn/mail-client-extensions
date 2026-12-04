@@ -1,8 +1,23 @@
+import { normalizeDmsUrl } from "../utils/format";
+
 export function getOdooServerUrl() {
     return PropertiesService.getUserProperties().getProperty("ODOO_SERVER_URL");
 }
 export function setOdooServerUrl(url: string) {
     PropertiesService.getUserProperties().setProperty("ODOO_SERVER_URL", url);
+}
+
+/**
+ * Move a saved database URL off the retired dreammtn.services domain (or the bare
+ * dreammtn.com) onto https://www.dreammtn.com. The access token belongs to the
+ * database, not the host, so the user stays logged in.
+ */
+export function migrateOdooServerUrl() {
+    const url = getOdooServerUrl();
+    const normalized = normalizeDmsUrl(url);
+    if (url && normalized !== url) {
+        setOdooServerUrl(normalized);
+    }
 }
 
 /**

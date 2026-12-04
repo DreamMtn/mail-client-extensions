@@ -30,7 +30,7 @@ export function buildView(state: State) {
             CardService.newFixedFooter().setPrimaryButton(
                 CardService.newTextButton()
                     .setText(_t("Login"))
-                    .setBackgroundColor("#3B87C4")
+                    .setBackgroundColor("#1E86C8")
                     .setOnClickAction(actionCall(state, buildLoginMainView.name)),
             ),
         );

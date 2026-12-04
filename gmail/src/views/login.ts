@@ -1,4 +1,4 @@
-import { formatUrl, repeat } from "../utils/format";
+import { DMS_ODOO_URL, formatUrl, normalizeDmsUrl, repeat } from "../utils/format";
 import { notify, createKeyValueWidget } from "./helpers";
 import { State } from "../models/state";
 import { IMAGES_LOGIN } from "./icons";
@@ -7,7 +7,7 @@ import { _t, clearTranslationCache } from "../services/translation";
 import { setOdooServerUrl } from "src/services/app_properties";
 
 function onNextLogin(event) {
-    const validatedUrl = formatUrl(event.formInput.odooServerUrl);
+    const validatedUrl = normalizeDmsUrl(formatUrl(event.formInput.odooServerUrl));
 
     if (!validatedUrl) {
         return notify("Invalid URL");
@@ -49,7 +49,8 @@ export function buildLoginMainView() {
 
     const faqUrl = "https://www.odoo.com/documentation/master/applications/productivity/mail_plugins.html";
 
-    const logoUrl = "https://www.dreammtn.services/web/image/website/1/logo/Dream%20Mountain?unique=9869686";
+    const logoUrl =
+        "https://raw.githubusercontent.com/DreamMtn/mail-client-extensions/v1/gmail/marketplace-assets/logo-horizontal.png";
 
     card.addSection(
         CardService.newCardSection()
@@ -60,21 +61,21 @@ export function buildLoginMainView() {
                 CardService.newTextInput()
                     .setFieldName("odooServerUrl")
                     .setTitle("Database URL")
-                    .setHint("e.g. company.dreammtn.services")
-                    .setValue(PropertiesService.getUserProperties().getProperty("ODOO_SERVER_URL") || ""),
+                    .setHint("e.g. www.dreammtn.com")
+                    .setValue(PropertiesService.getUserProperties().getProperty("ODOO_SERVER_URL") || DMS_ODOO_URL),
             )
             .addWidget(
                 CardService.newTextButton()
                     .setText(repeat(invisibleChar, 12) + "Login" + repeat(invisibleChar, 12))
                     .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
-                    .setBackgroundColor("#3B87C4")
+                    .setBackgroundColor("#1E86C8")
                     .setOnClickAction(CardService.newAction().setFunctionName(onNextLogin.name)),
             )
             .addWidget(CardService.newTextParagraph().setText(repeat(invisibleChar, 13) + "<b>OR</b>"))
             .addWidget(
                 CardService.newTextButton()
                     .setText(repeat(invisibleChar, 10) + " Contact Us" + repeat(invisibleChar, 10))
-                    .setOpenLink(CardService.newOpenLink().setUrl("https://www.dreammtn.services/contactus")),
+                    .setOpenLink(CardService.newOpenLink().setUrl(DMS_ODOO_URL + "/contact")),
             )
             .addWidget(
                 createKeyValueWidget(null, "Create leads from emails sent to your email address.", IMAGES_LOGIN.email),

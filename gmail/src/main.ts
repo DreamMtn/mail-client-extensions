@@ -3,6 +3,7 @@ import { Email } from "./models/email";
 import { State } from "./models/state";
 import { Partner } from "./models/partner";
 import { _t } from "./services/translation";
+import { migrateOdooServerUrl } from "./services/app_properties";
 
 /**
  * Entry point of the application, executed when an email is open.
@@ -14,6 +15,7 @@ import { _t } from "./services/translation";
  * and other information like his leads, tasks, company...
  */
 function onGmailMessageOpen(event) {
+    migrateOdooServerUrl();
     GmailApp.setCurrentMessageAccessToken(event.messageMetadata.accessToken);
     const currentEmail = new Email(event.gmail.messageId, event.gmail.accessToken);
 
